@@ -197,63 +197,168 @@ function renderDashboard(data) {
 
   const summary = data.summary || {};
 
-  const totalAset = document.getElementById('totalAset');
-  const nilaiPerolehan = document.getElementById('nilaiPerolehan');
-  const asetBaik = document.getElementById('asetBaik');
-  const asetRusak = document.getElementById('asetRusak');
+  const total = Number(
+    summary.total_aset ?? summary.totalAset ?? 0
+  );
 
-  if (totalAset) {
-    totalAset.textContent = formatNumber(
-      summary.total_aset ??
-      summary.totalAset ??
-      0
-    );
-  }
+  const totalValue = Number(
+    summary.total_nilai ??
+    summary.nilai_perolehan ??
+    summary.totalNilai ?? 0
+  );
 
-  if (nilaiPerolehan) {
-    nilaiPerolehan.textContent = formatRupiah(
-      summary.total_nilai ??
-      summary.nilai_perolehan ??
-      summary.totalNilai ??
-      0
-    );
-  }
+  const good = Number(
+    summary.kondisi_baik ??
+    summary.aset_baik ??
+    summary.kondisiBaik ?? 0
+  );
 
-  if (asetBaik) {
-    asetBaik.textContent = formatNumber(
-      summary.kondisi_baik ??
-      summary.aset_baik ??
-      summary.kondisiBaik ??
-      0
-    );
-  }
+  const damaged = Number(
+    summary.rusak ??
+    summary.aset_rusak ??
+    summary.kondisiRusak ?? 0
+  );
 
-  if (asetRusak) {
-    asetRusak.textContent = formatNumber(
-      summary.rusak ??
-      summary.aset_rusak ??
-      summary.kondisiRusak ??
-      0
-    );
-  }
+  const page = document.querySelector('.main-content');
+  if (!page) return;
 
-  const inventoryMessage =
-    document.getElementById('inventoryMessage');
+  const userName =
+    SIMASET_APP.user?.nama ||
+    SIMASET_APP.user?.email ||
+    'Pengguna';
 
-  if (inventoryMessage) {
-    const assets = Array.isArray(data.assets)
-      ? data.assets
-      : [];
+  const safeName = String(userName).replace(/[&<>"']/g, '');
 
-    inventoryMessage.textContent =
-      assets.length > 0
-        ? 'Database terhubung. ' +
-          formatNumber(assets.length) +
-          ' data aset berhasil dimuat.'
-        : 'Database terhubung. Belum ada data aset.';
-  }
+  page.innerHTML = `
+    <div class="sd-page">
+
+      <section class="sd-welcome">
+        <div class="sd-welcome-content">
+          <div class="sd-eyebrow">
+            SISTEM INFORMASI MANAJEMEN ASET DESA
+          </div>
+
+          <h1>Dashboard Aset Desa</h1>
+
+          <p>
+            Selamat datang, <strong>${safeName}</strong>.
+            Pantau dan kelola aset Desa Sumber Jaya dalam satu sistem.
+          </p>
+
+          <div class="sd-welcome-meta">
+            <span>◷ ${new Date().toLocaleDateString('id-ID', {
+              weekday: 'long',
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric'
+            })}</span>
+
+            <span class="sd-online">
+              <i></i> Sistem terhubung
+            </span>
+          </div>
+        </div>
+
+        <div class="sd-welcome-art">
+          <div class="sd-art-circle sd-art-circle-one"></div>
+          <div class="sd-art-circle sd-art-circle-two"></div>
+          <div class="sd-art-building">▥</div>
+
+          <div class="sd-art-caption">
+            <small>PEMERINTAH DESA</small>
+            <strong>SUMBER JAYA</strong>
+          </div>
+        </div>
+      </section>
+
+      <div class="sd-section-heading">
+        <div>
+          <h2>Ringkasan Inventaris</h2>
+          <p>Ikhtisar keseluruhan aset desa yang tercatat.</p>
+        </div>
+
+        <span class="sd-period">DATA TERKINI</span>
+      </div>
+
+      <section class="sd-stat-grid">
+
+        <div class="sd-stat-card">
+          <div class="sd-stat-top">
+            <span class="sd-stat-icon sd-blue">▣</span>
+            <span class="sd-stat-label">TOTAL ASET</span>
+          </div>
+          <strong>${formatNumber(total)}</strong>
+          <small>Unit/barang tercatat</small>
+          <div class="sd-stat-line sd-line-blue"></div>
+        </div>
+
+        <div class="sd-stat-card">
+          <div class="sd-stat-top">
+            <span class="sd-stat-icon sd-teal">Rp</span>
+            <span class="sd-stat-label">NILAI PEROLEHAN</span>
+          </div>
+          <strong class="sd-value-rupiah">
+            ${formatRupiah(totalValue)}
+          </strong>
+          <small>Akumulasi nilai aset</small>
+          <div class="sd-stat-line sd-line-teal"></div>
+        </div>
+
+        <div class="sd-stat-card">
+          <div class="sd-stat-top">
+            <span class="sd-stat-icon sd-gold">✓</span>
+            <span class="sd-stat-label">KONDISI BAIK</span>
+          </div>
+          <strong>${formatNumber(good)}</strong>
+          <small>${total ? Math.round(good / total * 100) : 0}% dari total aset</small>
+          <div class="sd-stat-line sd-line-gold"></div>
+        </div>
+
+        <div class="sd-stat-card">
+          <div class="sd-stat-top">
+            <span class="sd-stat-icon sd-red">!</span>
+            <span class="sd-stat-label">ASET RUSAK</span>
+          </div>
+          <strong>${formatNumber(damaged)}</strong>
+          <small>Perlu tindak lanjut</small>
+          <div class="sd-stat-line sd-line-red"></div>
+        </div>
+
+      </section>
+
+      <div class="sd-bottom-info">
+        <div class="sd-bottom-item">
+          <div class="sd-bottom-icon">▣</div>
+          <div>
+            <small>DATA INVENTARIS</small>
+            <strong>${formatNumber(
+              Array.isArray(data.assets) ? data.assets.length : 0
+            )} Data Aset</strong>
+          </div>
+        </div>
+
+        <div class="sd-bottom-item">
+          <div class="sd-bottom-icon">⌂</div>
+          <div>
+            <small>PEMERINTAH DESA</small>
+            <strong>Desa Sumber Jaya</strong>
+          </div>
+        </div>
+
+        <div class="sd-bottom-item">
+          <div class="sd-bottom-icon">●</div>
+          <div>
+            <small>STATUS DATABASE</small>
+            <strong class="sd-db-status">Terhubung</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  `;
+
+  injectDashboardStyles();
 }
-
 /* =====================================================
    INISIALISASI APLIKASI
 ===================================================== */
