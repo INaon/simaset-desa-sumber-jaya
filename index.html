@@ -73,13 +73,14 @@
     }
 
     .topbar {
-      height: 70px;
+      min-height: 70px;
       background: white;
       border-bottom: 1px solid #e6eaf0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 30px;
+      gap: 15px;
+      padding: 12px 30px;
     }
 
     .topbar h2 {
@@ -89,6 +90,7 @@
     .profile {
       font-size: 13px;
       color: #536273;
+      text-align: right;
     }
 
     .content {
@@ -218,8 +220,8 @@
       }
 
       .topbar {
-        height: 55px;
-        padding: 0 17px;
+        min-height: 55px;
+        padding: 12px 17px;
       }
 
       .content {
@@ -247,7 +249,9 @@
 
 <body>
 
+  <!-- SIDEBAR -->
   <aside class="sidebar">
+
     <div class="brand">
       SIMASET
       <small>DESA SUMBER JAYA</small>
@@ -265,66 +269,90 @@
     </nav>
 
     <div class="menu-title">Pengaturan</div>
+
     <nav class="menu">
       <a href="#">♙ Pengguna</a>
       <a href="#">⚙ Pengaturan</a>
     </nav>
+
   </aside>
 
+  <!-- MAIN CONTENT -->
   <main class="main">
 
+    <!-- TOPBAR -->
     <header class="topbar">
+
       <h2>Dashboard</h2>
-      <div class="profile">Administrator</div>
+
+      <div class="profile" id="userProfile">
+        Administrator
+      </div>
+
     </header>
 
+    <!-- CONTENT -->
     <div class="content">
 
       <div class="welcome">
         <h1>Dashboard SIMASET</h1>
-        <p>Sistem Informasi Manajemen Aset Desa Sumber Jaya</p>
+        <p>
+          Sistem Informasi Manajemen Aset Desa Sumber Jaya
+        </p>
       </div>
 
+      <!-- DASHBOARD CARDS -->
       <div class="cards">
 
         <div class="card">
           <div class="card-label">Total Aset</div>
-          <div class="card-value">0</div>
+          <div class="card-value" id="totalAset">0</div>
           <div class="card-note">Jumlah inventaris aset</div>
         </div>
 
         <div class="card">
           <div class="card-label">Nilai Perolehan</div>
-          <div class="card-value">Rp 0</div>
+          <div class="card-value" id="nilaiPerolehan">Rp 0</div>
           <div class="card-note">Total nilai aset tercatat</div>
         </div>
 
         <div class="card">
           <div class="card-label">Kondisi Baik</div>
-          <div class="card-value">0</div>
+          <div class="card-value" id="asetBaik">0</div>
           <div class="card-note">Aset dalam kondisi baik</div>
         </div>
 
         <div class="card">
           <div class="card-label">Rusak</div>
-          <div class="card-value">0</div>
+          <div class="card-value" id="asetRusak">0</div>
           <div class="card-note">Rusak ringan dan berat</div>
         </div>
 
       </div>
 
+      <!-- INVENTORY -->
       <section class="section">
+
         <h3>Ringkasan Inventaris Aset</h3>
-        <div class="empty">
+
+        <div class="empty" id="inventoryMessage">
           Data aset akan ditampilkan setelah integrasi database selesai.
         </div>
+
       </section>
 
+      <!-- SYSTEM STATUS -->
       <section class="section">
+
         <h3>Status Sistem</h3>
-        <span class="status">Menunggu integrasi API</span>
+
+        <span class="status" id="systemStatus">
+          Menunggu integrasi API
+        </span>
+
       </section>
 
+      <!-- FOOTER -->
       <footer>
         SIMASET Desa Sumber Jaya © 2026
         <br>
@@ -332,7 +360,17 @@
       </footer>
 
     </div>
+
   </main>
+
+  <!-- GOOGLE LOGIN LIBRARY -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- APPLICATION CONFIGURATION -->
+  <script src="assets/js/config.js"></script>
+
+  <!-- APPLICATION JAVASCRIPT -->
+  <script src="assets/js/app.js"></script>
 
 </body>
 </html>
