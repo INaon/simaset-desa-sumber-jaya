@@ -804,6 +804,11 @@ function renderDashboard(data) {
     </div>
   `;
 
+   // Aktifkan ikon Lucide
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+
   // Navigasi kembali ke Dashboard setelah halaman Data Aset dibuka.
   const dashboardMenu = document.getElementById('menuDashboard');
   const assetMenu = document.getElementById('menuDataAset');
