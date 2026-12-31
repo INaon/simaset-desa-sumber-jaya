@@ -284,7 +284,9 @@ function renderDashboard(data) {
 
         <div class="sd-stat-card">
           <div class="sd-stat-top">
-            <span class="sd-stat-icon sd-blue">▣</span>
+            <span class="sd-stat-icon sd-blue">
+  <i data-lucide="package"></i>
+</span>
             <span class="sd-stat-label">TOTAL ASET</span>
           </div>
           <strong>${formatNumber(total)}</strong>
@@ -294,7 +296,9 @@ function renderDashboard(data) {
 
         <div class="sd-stat-card">
           <div class="sd-stat-top">
-            <span class="sd-stat-icon sd-teal">Rp</span>
+            <span class="sd-stat-icon sd-teal">
+  <i data-lucide="wallet"></i>
+</span>
             <span class="sd-stat-label">NILAI PEROLEHAN</span>
           </div>
           <strong class="sd-value-rupiah">
@@ -306,7 +310,9 @@ function renderDashboard(data) {
 
         <div class="sd-stat-card">
           <div class="sd-stat-top">
-            <span class="sd-stat-icon sd-gold">✓</span>
+            <span class="sd-stat-icon sd-gold">
+  <i data-lucide="shield-check"></i>
+</span>
             <span class="sd-stat-label">KONDISI BAIK</span>
           </div>
           <strong>${formatNumber(good)}</strong>
@@ -316,7 +322,9 @@ function renderDashboard(data) {
 
         <div class="sd-stat-card">
           <div class="sd-stat-top">
-            <span class="sd-stat-icon sd-red">!</span>
+            <span class="sd-stat-icon sd-red">
+  <i data-lucide="alert-triangle"></i>
+</span>
             <span class="sd-stat-label">ASET RUSAK</span>
           </div>
           <strong>${formatNumber(damaged)}</strong>
@@ -580,7 +588,9 @@ function renderDashboard(data) {
 
         <div class="sd-stat-card">
           <div class="sd-stat-top">
-            <span class="sd-stat-icon sd-blue">▣</span>
+            <span class="sd-stat-icon sd-blue">
+  <i data-lucide="package"></i>
+</span>
             <span class="sd-stat-label">TOTAL ASET</span>
           </div>
           <strong>${number(total)}</strong>
@@ -590,7 +600,9 @@ function renderDashboard(data) {
 
         <div class="sd-stat-card">
           <div class="sd-stat-top">
-            <span class="sd-stat-icon sd-teal">Rp</span>
+            <span class="sd-stat-icon sd-teal">
+  <i data-lucide="wallet"></i>
+</span>
             <span class="sd-stat-label">NILAI PEROLEHAN</span>
           </div>
           <strong class="sd-value-rupiah">${rupiah(totalValue)}</strong>
@@ -600,7 +612,9 @@ function renderDashboard(data) {
 
         <div class="sd-stat-card">
           <div class="sd-stat-top">
-            <span class="sd-stat-icon sd-gold">✓</span>
+            <span class="sd-stat-icon sd-gold">
+  <i data-lucide="shield-check"></i>
+</span>
             <span class="sd-stat-label">KONDISI BAIK</span>
           </div>
           <strong>${number(good)}</strong>
@@ -610,7 +624,9 @@ function renderDashboard(data) {
 
         <div class="sd-stat-card">
           <div class="sd-stat-top">
-            <span class="sd-stat-icon sd-red">!</span>
+            <span class="sd-stat-icon sd-red">
+  <i data-lucide="alert-triangle"></i>
+</span>
             <span class="sd-stat-label">ASET RUSAK</span>
           </div>
           <strong>${number(damaged)}</strong>
@@ -1011,15 +1027,11 @@ function injectDashboardStyles() {
       margin-bottom:14px;
     }
 
-    .sd-stat-icon {
-      width:37px;
-      height:37px;
-      display:grid;
-      place-items:center;
-      border-radius:9px;
-      font-size:16px;
-      font-weight:700;
-    }
+    .sd-stat-icon svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2;
+}
 
     .sd-blue {background:#EAF1FA;color:#3978B9}
     .sd-teal {background:#E5F5F3;color:#159B98}
