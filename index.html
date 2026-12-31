@@ -244,6 +244,124 @@
         font-size: 21px;
       }
     }
+
+ /* CSS MODUL DATA ASET */   
+.asset-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.asset-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #e5eaf0;
+  border-radius: 10px;
+  background: #fff;
+  color: #263445;
+  text-align: left;
+  cursor: pointer;
+}
+
+.asset-group:hover {
+  border-color: #17365D;
+  background: #f7f9fc;
+}
+
+.asset-group-number {
+  color: #b58a36;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.asset-group-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.asset-group-info small {
+  color: #778496;
+  font-size: 12px;
+}
+
+.asset-arrow {
+  font-size: 24px;
+  color: #17365D;
+}
+
+.asset-toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.asset-toolbar input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #dce3eb;
+  border-radius: 7px;
+}
+
+.asset-toolbar button,
+.back-button {
+  border: 0;
+  border-radius: 7px;
+  background: #17365D;
+  color: white;
+  padding: 11px 15px;
+  cursor: pointer;
+}
+
+.back-button {
+  margin-bottom: 15px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.asset-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.asset-table th,
+.asset-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e8edf3;
+  text-align: left;
+}
+
+.asset-table th {
+  background: #f3f6fa;
+  color: #17365D;
+}
+
+.asset-count {
+  padding-top: 15px;
+  color: #778496;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .asset-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .asset-toolbar {
+    flex-direction: column;
+  }
+}
+
+    
   </style>
 </head>
 
