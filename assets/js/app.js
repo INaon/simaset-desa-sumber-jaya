@@ -154,6 +154,7 @@ async function handleGoogleLogin(response) {
 
     renderUserProfile();
     renderDashboard(bootstrap);
+     initAssetModule(bootstrap);
 
     setStatus('Terhubung ke database SIMASET.', 'success');
 
