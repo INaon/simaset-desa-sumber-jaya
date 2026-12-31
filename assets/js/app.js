@@ -357,7 +357,11 @@ function renderDashboard(data) {
     </div>
   `;
 
-  injectDashboardStyles();
+ injectDashboardStyles();
+
+if (window.lucide) {
+  lucide.createIcons();
+}
 }
 /* =====================================================
    INISIALISASI APLIKASI
