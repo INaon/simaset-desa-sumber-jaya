@@ -16,7 +16,7 @@
 
     body {
       font-family: Arial, sans-serif;
-      background: #f4f6fa;
+      background: #f3f6fa;
       color: #263445;
     }
 
@@ -24,16 +24,18 @@
       position: fixed;
       inset: 0 auto 0 0;
       width: 250px;
-      background: #17365D;
+      background: #123454;
       color: white;
       padding: 25px 16px;
       z-index: 10;
+      overflow-y: auto;
     }
 
     .brand {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: bold;
       padding: 5px 12px 30px;
+      letter-spacing: .5px;
     }
 
     .brand small {
@@ -49,6 +51,7 @@
       color: #aabbd0;
       padding: 15px 12px 8px;
       text-transform: uppercase;
+      letter-spacing: .5px;
     }
 
     .menu a {
@@ -58,12 +61,13 @@
       padding: 12px;
       margin: 4px 0;
       border-radius: 7px;
-      font-size: 14px;
+      font-size: 13px;
+      transition: .2s;
     }
 
     .menu a.active,
     .menu a:hover {
-      background: #294e78;
+      background: #176b79;
       color: white;
     }
 
@@ -81,10 +85,14 @@
       justify-content: space-between;
       gap: 15px;
       padding: 12px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
     }
 
     .topbar h2 {
       font-size: 18px;
+      color: #17365D;
     }
 
     .profile {
@@ -114,7 +122,7 @@
 
     .cards {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 18px;
       margin-bottom: 25px;
     }
@@ -182,9 +190,11 @@
       text-align: center;
     }
 
-    @media (max-width: 900px) {
+    /* RESPONSIVE DASHBOARD */
+
+    @media (max-width: 1000px) {
       .cards {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -245,123 +255,124 @@
       }
     }
 
- /* CSS MODUL DATA ASET */   
-.asset-groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
+    /* =================================================
+       CSS MODUL DATA ASET
+    ================================================= */
 
-.asset-group {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px;
-  border: 1px solid #e5eaf0;
-  border-radius: 10px;
-  background: #fff;
-  color: #263445;
-  text-align: left;
-  cursor: pointer;
-}
+    .asset-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
 
-.asset-group:hover {
-  border-color: #17365D;
-  background: #f7f9fc;
-}
+    .asset-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid #e5eaf0;
+      border-radius: 10px;
+      background: #fff;
+      color: #263445;
+      text-align: left;
+      cursor: pointer;
+    }
 
-.asset-group-number {
-  color: #b58a36;
-  font-size: 20px;
-  font-weight: bold;
-}
+    .asset-group:hover {
+      border-color: #176b79;
+      background: #f7f9fc;
+    }
 
-.asset-group-info {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  flex: 1;
-}
+    .asset-group-number {
+      color: #b58a36;
+      font-size: 20px;
+      font-weight: bold;
+    }
 
-.asset-group-info small {
-  color: #778496;
-  font-size: 12px;
-}
+    .asset-group-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
 
-.asset-arrow {
-  font-size: 24px;
-  color: #17365D;
-}
+    .asset-group-info small {
+      color: #778496;
+      font-size: 12px;
+    }
 
-.asset-toolbar {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 18px;
-}
+    .asset-arrow {
+      font-size: 24px;
+      color: #17365D;
+    }
 
-.asset-toolbar input {
-  flex: 1;
-  min-width: 0;
-  padding: 11px;
-  border: 1px solid #dce3eb;
-  border-radius: 7px;
-}
+    .asset-toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
 
-.asset-toolbar button,
-.back-button {
-  border: 0;
-  border-radius: 7px;
-  background: #17365D;
-  color: white;
-  padding: 11px 15px;
-  cursor: pointer;
-}
+    .asset-toolbar input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px;
+      border: 1px solid #dce3eb;
+      border-radius: 7px;
+    }
 
-.back-button {
-  margin-bottom: 15px;
-}
+    .asset-toolbar button,
+    .back-button {
+      border: 0;
+      border-radius: 7px;
+      background: #17365D;
+      color: white;
+      padding: 11px 15px;
+      cursor: pointer;
+    }
 
-.table-wrap {
-  width: 100%;
-  overflow-x: auto;
-}
+    .back-button {
+      margin-bottom: 15px;
+    }
 
-.asset-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  white-space: nowrap;
-}
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
 
-.asset-table th,
-.asset-table td {
-  padding: 12px;
-  border-bottom: 1px solid #e8edf3;
-  text-align: left;
-}
+    .asset-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      white-space: nowrap;
+    }
 
-.asset-table th {
-  background: #f3f6fa;
-  color: #17365D;
-}
+    .asset-table th,
+    .asset-table td {
+      padding: 12px;
+      border-bottom: 1px solid #e8edf3;
+      text-align: left;
+    }
 
-.asset-count {
-  padding-top: 15px;
-  color: #778496;
-  font-size: 12px;
-}
+    .asset-table th {
+      background: #f3f6fa;
+      color: #17365D;
+    }
 
-@media (max-width: 600px) {
-  .asset-groups {
-    grid-template-columns: 1fr;
-  }
+    .asset-count {
+      padding-top: 15px;
+      color: #778496;
+      font-size: 12px;
+    }
 
-  .asset-toolbar {
-    flex-direction: column;
-  }
-}
+    @media (max-width: 600px) {
+      .asset-groups {
+        grid-template-columns: 1fr;
+      }
 
-    
+      .asset-toolbar {
+        flex-direction: column;
+      }
+    }
   </style>
 </head>
 
@@ -378,19 +389,36 @@
     <div class="menu-title">Menu Utama</div>
 
     <nav class="menu">
-      <a href="#" class="active">▦ Dashboard</a>
-      <a href="#">▣ Data Aset</a>
-      <a href="#">⇄ Mutasi Aset</a>
-      <a href="#">⚙ Pemeliharaan</a>
-      <a href="#">▤ Penghapusan</a>
-      <a href="#">▧ Laporan</a>
+      <a href="#" id="menuDashboard" class="active">
+        ▦ Dashboard
+      </a>
+
+      <a href="#" id="menuDataAset">
+        ▣ Data Aset
+      </a>
+
+      <a href="#" id="menuMutasi">
+        ⇄ Mutasi Aset
+      </a>
+
+      <a href="#" id="menuPemeliharaan">
+        ⚙ Pemeliharaan
+      </a>
+
+      <a href="#" id="menuPenghapusan">
+        ▤ Penghapusan
+      </a>
+
+      <a href="#" id="menuLaporan">
+        ▧ Laporan
+      </a>
     </nav>
 
     <div class="menu-title">Pengaturan</div>
 
     <nav class="menu">
-      <a href="#">♙ Pengguna</a>
-      <a href="#">⚙ Pengaturan</a>
+      <a href="#" id="menuPengguna">♙ Pengguna</a>
+      <a href="#" id="menuPengaturan">⚙ Pengaturan</a>
     </nav>
 
   </aside>
@@ -401,7 +429,7 @@
     <!-- TOPBAR -->
     <header class="topbar">
 
-      <h2>Dashboard</h2>
+      <h2 id="pageTitle">Dashboard</h2>
 
       <div class="profile" id="userProfile">
         Administrator
@@ -409,7 +437,7 @@
 
     </header>
 
-    <!-- CONTENT -->
+    <!-- CONTENT AREA -->
     <div class="content" id="contentArea">
 
       <div class="welcome">
@@ -419,7 +447,6 @@
         </p>
       </div>
 
-      <!-- DASHBOARD CARDS -->
       <div class="cards">
 
         <div class="card">
@@ -448,29 +475,20 @@
 
       </div>
 
-      <!-- INVENTORY -->
       <section class="section">
-
         <h3>Ringkasan Inventaris Aset</h3>
-
         <div class="empty" id="inventoryMessage">
           Data aset akan ditampilkan setelah integrasi database selesai.
         </div>
-
       </section>
 
-      <!-- SYSTEM STATUS -->
       <section class="section">
-
         <h3>Status Sistem</h3>
-
         <span class="status" id="systemStatus">
           Menunggu integrasi API
         </span>
-
       </section>
 
-      <!-- FOOTER -->
       <footer>
         SIMASET Desa Sumber Jaya © 2026
         <br>
@@ -490,7 +508,8 @@
   <!-- APPLICATION JAVASCRIPT -->
   <script src="assets/js/app.js"></script>
 
-<script src="assets/js/aset.js"></script>
-  
+  <!-- DATA ASET MODULE -->
+  <script src="assets/js/aset.js"></script>
+
 </body>
 </html>
