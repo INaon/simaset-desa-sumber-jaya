@@ -507,6 +507,15 @@ function renderDashboard(data) {
   'archive',
   'construction'
 ];
+
+const groupColors = [
+  '#3978B9',
+  '#159B98',
+  '#C49A45',
+  '#7186B5',
+  '#8A75B5',
+  '#D28B53'
+];
   const groupData = groupNames.map((name, i) => {
     const items = assets.filter(x => getGroup(x) === name);
     return {
