@@ -1163,10 +1163,19 @@ function injectDashboardStyles() {
       border-radius:7px;
       flex-shrink:0;
     }
-    .sd-group-icon svg {
-  width: 16px;
-  height: 16px;
-  stroke-width: 2;
+    .sd-group-icon {
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border-radius:9px;
+  flex-shrink:0;
+}
+
+.sd-group-icon svg {
+  width:21px;
+  height:21px;
+  stroke-width:2.2;
 }
 
     .sd-group-track,
