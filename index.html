@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17365D">
+  <title>SIMASET - Desa Sumber Jaya</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fa;
+      color: #263445;
+    }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 250px;
+      background: #17365D;
+      color: white;
+      padding: 25px 16px;
+      z-index: 10;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: bold;
+      padding: 5px 12px 30px;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 11px;
+      font-weight: normal;
+      margin-top: 7px;
+      color: #cbd7e8;
+    }
+
+    .menu-title {
+      font-size: 11px;
+      color: #aabbd0;
+      padding: 15px 12px 8px;
+      text-transform: uppercase;
+    }
+
+    .menu a {
+      display: block;
+      color: #e5edf7;
+      text-decoration: none;
+      padding: 12px;
+      margin: 4px 0;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+
+    .menu a.active,
+    .menu a:hover {
+      background: #294e78;
+      color: white;
+    }
+
+    .main {
+      margin-left: 250px;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      height: 70px;
+      background: white;
+      border-bottom: 1px solid #e6eaf0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+    }
+
+    .topbar h2 {
+      font-size: 18px;
+    }
+
+    .profile {
+      font-size: 13px;
+      color: #536273;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .welcome h1 {
+      font-size: 25px;
+      margin-bottom: 8px;
+      color: #17365D;
+    }
+
+    .welcome p {
+      color: #778496;
+      font-size: 14px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e8edf3;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 3px 12px rgba(20,40,70,.04);
+    }
+
+    .card-label {
+      font-size: 13px;
+      color: #778496;
+      margin-bottom: 13px;
+    }
+
+    .card-value {
+      font-size: 25px;
+      font-weight: bold;
+      color: #17365D;
+    }
+
+    .card-note {
+      margin-top: 9px;
+      font-size: 11px;
+      color: #8491a1;
+    }
+
+    .section {
+      background: white;
+      border: 1px solid #e8edf3;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .section h3 {
+      color: #17365D;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .empty {
+      padding: 35px 10px;
+      text-align: center;
+      color: #8290a0;
+      font-size: 13px;
+    }
+
+    .status {
+      display: inline-block;
+      background: #fff4d8;
+      color: #946c16;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+    }
+
+    footer {
+      color: #8995a4;
+      font-size: 12px;
+      padding: 15px 0;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+      }
+
+      .brand {
+        padding: 5px 8px 15px;
+      }
+
+      .menu {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+      }
+
+      .menu-title {
+        display: none;
+      }
+
+      .menu a {
+        white-space: nowrap;
+        font-size: 12px;
+      }
+
+      .main {
+        margin-left: 0;
+      }
+
+      .topbar {
+        height: 55px;
+        padding: 0 17px;
+      }
+
+      .content {
+        padding: 18px 14px;
+      }
+
+      .cards {
+        gap: 10px;
+      }
+
+      .card {
+        padding: 15px;
+      }
+
+      .card-value {
+        font-size: 20px;
+      }
+
+      .welcome h1 {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      SIMASET
+      <small>DESA SUMBER JAYA</small>
+    </div>
+
+    <div class="menu-title">Menu Utama</div>
+
+    <nav class="menu">
+      <a href="#" class="active">▦ Dashboard</a>
+      <a href="#">▣ Data Aset</a>
+      <a href="#">⇄ Mutasi Aset</a>
+      <a href="#">⚙ Pemeliharaan</a>
+      <a href="#">▤ Penghapusan</a>
+      <a href="#">▧ Laporan</a>
+    </nav>
+
+    <div class="menu-title">Pengaturan</div>
+    <nav class="menu">
+      <a href="#">♙ Pengguna</a>
+      <a href="#">⚙ Pengaturan</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <h2>Dashboard</h2>
+      <div class="profile">Administrator</div>
+    </header>
+
+    <div class="content">
+
+      <div class="welcome">
+        <h1>Dashboard SIMASET</h1>
+        <p>Sistem Informasi Manajemen Aset Desa Sumber Jaya</p>
+      </div>
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="card-label">Total Aset</div>
+          <div class="card-value">0</div>
+          <div class="card-note">Jumlah inventaris aset</div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Nilai Perolehan</div>
+          <div class="card-value">Rp 0</div>
+          <div class="card-note">Total nilai aset tercatat</div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Kondisi Baik</div>
+          <div class="card-value">0</div>
+          <div class="card-note">Aset dalam kondisi baik</div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Rusak</div>
+          <div class="card-value">0</div>
+          <div class="card-note">Rusak ringan dan berat</div>
+        </div>
+
+      </div>
+
+      <section class="section">
+        <h3>Ringkasan Inventaris Aset</h3>
+        <div class="empty">
+          Data aset akan ditampilkan setelah integrasi database selesai.
+        </div>
+      </section>
+
+      <section class="section">
+        <h3>Status Sistem</h3>
+        <span class="status">Menunggu integrasi API</span>
+      </section>
+
+      <footer>
+        SIMASET Desa Sumber Jaya © 2026
+        <br>
+        Sistem Informasi Manajemen Aset Desa
+      </footer>
+
+    </div>
+  </main>
+
+</body>
+</html>
