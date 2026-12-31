@@ -499,13 +499,14 @@ function renderDashboard(data) {
     'Konstruksi Dalam Pengerjaan'
   ];
 
-  const groupIcons = ['◈', '⚙', '▦', '⌁', '▤', '▧'];
-
-  const groupColors = [
-    '#3978B9', '#159B98', '#C49A45',
-    '#7186B5', '#8A75B5', '#D28B53'
-  ];
-
+  const groupIcons = [
+  'map',
+  'monitor-cog',
+  'building-2',
+  'route',
+  'archive',
+  'construction'
+];
   const groupData = groupNames.map((name, i) => {
     const items = assets.filter(x => getGroup(x) === name);
     return {
@@ -653,7 +654,9 @@ function renderDashboard(data) {
                 <div class="sd-group-name">
                   <span class="sd-group-icon"
                     style="background:${item.color}18;color:${item.color}">
-                    ${item.icon}
+                    <span class="sd-group-icon"
+  style="background:${item.color}18;color:${item.color}">
+  <i data-lucide="${item.icon}"></i>
                   </span>
                   <span>${safe(item.name)}</span>
                 </div>
@@ -1160,6 +1163,11 @@ function injectDashboardStyles() {
       border-radius:7px;
       flex-shrink:0;
     }
+    .sd-group-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
 
     .sd-group-track,
     .sd-location-track {
