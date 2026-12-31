@@ -1155,15 +1155,7 @@ function injectDashboardStyles() {
       font-size:10px;
     }
 
-    .sd-group-icon {
-      width:27px;
-      height:27px;
-      display:grid;
-      place-items:center;
-      border-radius:7px;
-      flex-shrink:0;
-    }
-    .sd-group-icon {
+   .sd-group-icon {
   width:36px;
   height:36px;
   display:grid;
